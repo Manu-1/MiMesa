@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiMesa • Gestión de Comidas y Comandas</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .modern-input,
+    .modern-select {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.875rem;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+    .modern-input:focus,
+    .modern-select:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #0d9488;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableComandaArea, #printableComandaArea * {
+        visibility: visible;
+      }
+      #printableComandaArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. PANTALLA DE LOGIN POR PERSONA (UN CLIC, SIN CREDENCIALES)          -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen bg-slate-900 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 p-8 text-center text-white">
+        <!-- LOGO PERSONALIZADO MiMesa -->
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-teal-500 via-emerald-400 to-amber-300 flex items-center justify-center text-slate-950 shadow-lg mb-4 p-2.5">
+          <svg viewBox="0 0 48 48" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="25" r="14" stroke="#0f172a" stroke-width="3.2" fill="#ffffff" fill-opacity="0.9"/>
+            <circle cx="24" cy="25" r="8.5" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>
+            <path d="M9 11V21C9 22.6569 10.3431 24 12 24V37" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6.5 11V17.5M11.5 11V17.5" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M39 11V37M39 11C36.5 13 36.5 19 39 21" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="text-3xl font-black tracking-tight mt-1">Mi<span class="text-teal-400">Mesa</span></h1>
+        <p class="text-xs text-slate-300 mt-1.5">Confirma tus comidas semanales e invitados en segundos</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Selecciona tu Centro</label>
+          <select id="loginCenterSelect" class="modern-select w-full font-bold text-slate-800">
+            <option value="c1">Escampadero</option>
+            <option value="c2">Trocha</option>
+            <option value="c3">Monteávila</option>
+            <option value="c4">La Curiara</option>
+            <option value="c5">Guayacán</option>
+            <option value="c6">La Tahona</option>
+            <option value="c7">Arenales</option>
+            <option value="c8">Llano Ancho</option>
+            <option value="c9">Pozoviejo</option>
+            <option value="c10">Los Bucares</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          onclick="loginAsPerson('Ignacio')"
+
+        <h1 class="text-3xl font-black tracking-tight mt-1">Mi<span class="text-teal-400">Mesa</span></h1>
+        <p class="text-xs text-slate-300 mt-1.5">Confirma tus comidas semanales e invitados en segundos</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <button
+          type="button"
+          onclick="loginAsPerson('Ignacio')"
+          class="w-full py-3.5 px-4 bg-teal-600 hover:bg-teal-700 active:scale-[0.99] text-white font-bold text-sm rounded-2xl shadow-md transition flex items-center justify-center space-x-2"
+        >
+          <span>Entrar a MiMesa</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <div class="pt-4 border-t border-slate-100">
+          <p class="text-[11px] font-bold text-slate-400 uppercase text-center mb-3">Acceso rápido por persona:</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="loginAsPerson('Ignacio')" class="py-3 px-3 rounded-2xl bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-xs font-bold border border-slate-200 transition flex items-center justify-center space-x-2">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-teal-600"></i>
+              <span>Ignacio</span>
+            </button>
+            <button type="button" onclick="loginAsPerson('Eduardo')" class="py-3 px-3 rounded-2xl bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-xs font-bold border border-slate-200 transition flex items-center justify-center space-x-2">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-teal-600"></i>
+              <span>Eduardo</span>
+            </button>
+            <button type="button" onclick="loginAsPerson('Deivis Montenegro')" class="py-3 px-3 rounded-2xl bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-xs font-bold border border-slate-200 transition flex items-center justify-center space-x-2">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-teal-600"></i>
+              <span>Deivis Montenegro</span>
+            </button>
+            <button type="button" onclick="loginAsPerson('Carlos')" class="py-3 px-3 rounded-2xl bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800 text-xs font-bold border border-slate-200 transition flex items-center justify-center space-x-2">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-teal-600"></i>
+              <span>Carlos</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APLICACIÓN PRINCIPAL                                               -->
+  <!-- ===================================================================== -->
+  <div id="mainApp" class="hidden min-h-screen flex bg-slate-50 pb-20 lg:pb-0">
+
+    <!-- BACKDROP MÓVIL -->
+    <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR IZQUIERDO -->
+    <aside id="appSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-slate-900 text-white flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-xl">
+      <div>
+        <!-- LOGO MiMesa -->
+        <div class="h-16 px-4 border-b border-slate-800 flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 via-emerald-400 to-amber-300 flex items-center justify-center text-slate-950 font-bold shrink-0 shadow p-1.5">
+            <svg viewBox="0 0 48 48" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="25" r="14" stroke="#0f172a" stroke-width="3.5" fill="#ffffff"/>
+              <path d="M9 11V21C9 22.6569 10.3431 24 12 24V37" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M39 11V37M39 11C36.5 13 36.5 19 39 21" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="overflow-hidden">
+            <h1 class="text-base font-black tracking-tight text-white truncate">Mi<span class="text-teal-400">Mesa</span></h1>
+            <p class="text-[10px] text-amber-300 font-semibold truncate">Comidas y Comandas</p>
+          </div>
+        </div>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="p-3 space-y-1">
+          <button
+            id="nav-my-week"
+            onclick="switchView('my-week')"
+            class="w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 text-white shadow-sm transition text-left"
+          >
+            <i data-lucide="calendar-check" class="w-5 h-5 shrink-0"></i>
+            <span class="flex-1 text-left">Mi Planificación Semanal</span>
+          </button>
+
+          <button
+            id="nav-guests"
+            onclick="switchView('guests')"
+            class="w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+          >
+            <i data-lucide="user-plus" class="w-5 h-5 shrink-0"></i>
+            <span class="flex-1 text-left">Mis Invitados</span>
+            <span id="badgeGuestsCount" class="bg-slate-800 text-teal-300 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+          </button>
+
+          <button
+            id="nav-comanda"
+            onclick="switchView('comanda')"
+            class="w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+          >
+            <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0"></i>
+            <span class="flex-1 text-left">Comanda para Cocina</span>
+          </button>
+
+          <button
+            id="nav-residents"
+            onclick="switchView('residents')"
+            class="w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+          >
+            <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+            <span class="flex-1 text-left">Detalle por Persona</span>
+          </button>
+
+          <button
+            id="nav-users"
+            onclick="switchView('users')"
+            class="w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+          >
+            <i data-lucide="user-cog" class="w-5 h-5 shrink-0"></i>
+            <span class="flex-1 text-left">Gestión de Usuarios</span>
+          </button>
+
+          <button
+            id="nav-settings"
+            onclick="switchView('settings')"
+            class="w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+          >
+            <i data-lucide="settings" class="w-5 h-5 shrink-0"></i>
+            <span class="flex-1 text-left">Reglas y Horario Corte</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- PERFIL EN SIDEBAR -->
+      <div class="p-3 border-t border-slate-800 space-y-2">
+        <div class="bg-slate-800/80 rounded-xl p-3 flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold text-xs shrink-0">
+            <i data-lucide="user" class="w-4 h-4"></i>
+          </div>
+          <div class="overflow-hidden">
+            <p id="sideUserName" class="text-xs font-bold text-white truncate">Usuario</p>
+            <p id="sideUserCenter" class="text-[11px] text-slate-400 truncate">Escampadero</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="w-full flex items-center justify-center space-x-2 py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR (CON BRANDING MÓVIL INTEGRADO) -->
+      <header class="h-16 bg-white border-b border-slate-200 sticky top-0 z-20 px-4 sm:px-6 flex items-center justify-between gap-3">
+        <div class="flex items-center space-x-3 min-w-0">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 shrink-0">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <!-- Mini Logo visible en móvil -->
+          <div class="lg:hidden w-8 h-8 rounded-xl bg-gradient-to-tr from-teal-500 to-amber-300 flex items-center justify-center shrink-0 p-1 shadow-xs">
+            <svg viewBox="0 0 48 48" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="25" r="14" stroke="#0f172a" stroke-width="3.5" fill="#ffffff"/>
+              <path d="M9 11V21C9 22.6569 10.3431 24 12 24V37" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M39 11V37" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <h2 id="topTitle" class="text-sm sm:text-lg font-extrabold text-slate-800 leading-tight truncate">Mi Planificación Semanal</h2>
+            <p id="topSubtitle" class="text-[11px] text-slate-500 truncate">MiMesa • Confirmar 1 día antes (Corte: 8:00 PM)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2 shrink-0">
+          <span id="topRoleBadge" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-100 text-emerald-800">
+            Ignacio
+          </span>
+        </div>
+      </header>
+
+      <!-- MAIN CONTAINER -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+
+        <!-- ================================================================= -->
+        <!-- VISTA 1: MI PLANIFICACIÓN SEMANAL (RESIDENTE / ENCARGADO)         -->
+        <!-- ================================================================= -->
+        <section id="view-my-week" class="space-y-6">
+          <!-- BANNER EXPLICATIVO REGLA 1 DÍA ANTES -->
+          <div class="bg-gradient-to-r from-slate-900 to-teal-950 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Anticipación Obligatoria: 1 Día Antes</span>
+              <h3 id="weekHeaderTitle" class="text-xl font-extrabold mt-0.5">Semana del 14 al 20 de Diciembre</h3>
+              <p class="text-xs text-slate-300 mt-1">
+                Marca las comidas en las que estarás presente. Los cambios para mañana se cierran hoy a las <strong id="cutoffHourBanner" class="text-teal-300">8:00 PM</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full md:w-auto">
+              <button onclick="markFullWeek(true)" class="flex-1 md:flex-none px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+                ✓ Marcar Toda la Semana
+              </button>
+              <button onclick="openGuestFormModal()" class="flex-1 md:flex-none px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center justify-center space-x-1.5 transition">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>+ Invitado</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RESUMEN RÁPIDO DEL USUARIO -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Desayunos</span>
+              <p id="myCountDesayuno" class="text-2xl font-black text-amber-600 mt-0.5">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Almuerzos</span>
+              <p id="myCountAlmuerzo" class="text-2xl font-black text-teal-600 mt-0.5">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Cenas</span>
+              <p id="myCountCena" class="text-2xl font-black text-indigo-600 mt-0.5">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Invitados Registrados</span>
+              <p id="myCountInvitados" class="text-2xl font-black text-rose-600 mt-0.5">0</p>
+            </div>
+          </div>
+
+          <!-- TARJETAS POR DÍA DE LA SEMANA -->
+          <div id="weeklyDaysContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Renderizado dinámicamente -->
+          </div>
+
+          <!-- NOTA DIETÉTICA / OBSERVACIÓN -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex-1 w-full">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Observación / Nota para el Encargado de Comanda</label>
+              <input
+                type="text"
+                id="userDietaryNoteInput"
+                placeholder="Ej: Almuerzo en vianda para llevar, dieta blanda, llegaré 15 min tarde..."
+                class="modern-input w-full text-xs"
+              />
+            </div>
+            <button onclick="saveWeeklyUserPlan()" class="w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow transition shrink-0 mt-2 sm:mt-5">
+              Guardar Mi Planificación
+            </button>
+          </div>
+
+          <div id="planSavedToast" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center space-x-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+            <span>¡Planificación semanal actualizada! El Encargado de Comanda ya ve tus totales.</span>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: MIS INVITADOS                                            -->
+        <!-- ================================================================= -->
+        <section id="view-guests" class="space-y-6 hidden">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-800">Registro de Invitados a Comidas</h3>
+              <p class="text-xs text-slate-500">Notifica con al menos 1 día de anticipación si llevarás invitados para que la comanda los contemple</p>
+            </div>
+            <button onclick="openGuestFormModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Registrar Invitado</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                    <th class="py-3 px-4">Día</th>
+                    <th class="py-3 px-4">Nombre del Invitado</th>
+                    <th class="py-3 px-4">Cant.</th>
+                    <th class="py-3 px-4">Comidas</th>
+                    <th class="py-3 px-4">Anfitrión</th>
+                    <th class="py-3 px-4 text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="guestsTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: COMANDA PARA COCINA (ENCARGADO / SUPERADMIN)             -->
+        <!-- ================================================================= -->
+        <section id="view-comanda" class="space-y-6 hidden">
+          <!-- BARRA DE CONTROL DEL ENCARGADO -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Centro / Casa</label>
+                <select id="comandaCenterSelect" onchange="renderComandaView()" class="modern-select text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Día de Servicio (Comanda)</label>
+                <select id="comandaDaySelect" onchange="renderComandaView()" class="modern-select text-xs font-bold"></select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btnToggleDayLock" onclick="toggleDayLock()" class="px-4 py-2.5 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 flex items-center space-x-1.5 transition">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>Cerrar Recepción y Consolidar</span>
+              </button>
+              <button onclick="printComandaSheet()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center space-x-1.5 shadow-sm transition">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Imprimir Comanda Cocina</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- HOJA OFICIAL DE COMANDA PARA COCINA -->
+          <div id="printableComandaArea" class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-900 shadow-sm space-y-6">
+            <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-teal-700">MiMesa • Orden de Producción Cocina</span>
+                <h3 id="comandaDocTitle" class="text-2xl font-black text-slate-900">COMANDA DIARIA DE COMIDAS</h3>
+                <p id="comandaDocSubtitle" class="text-xs font-semibold text-slate-600 mt-0.5">Centro Escampadero • Martes 15 de Diciembre</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <span id="comandaStatusPill" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                  ✓ Comanda Consolidada
+                </span>
+                <p class="text-[11px] text-slate-500 mt-1">Responsable: <strong id="comandaManagerName">Deivis Montenegro</strong></p>
+              </div>
+            </div>
+
+            <!-- RESUMEN NUMÉRICO POR TIEMPO DE COMIDA (LO QUE NECESITA LA COCINA) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- DESAYUNO -->
+              <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase text-amber-800">☀️ Desayuno</span>
+                  <span id="cmdTotalDesayuno" class="text-3xl font-black text-slate-900">0</span>
+                </div>
+                <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-amber-200/70">
+                  <div class="flex justify-between"><span>Residentes:</span><strong id="cmdResDesayuno">0</strong></div>
+                  <div class="flex justify-between"><span>Invitados:</span><strong id="cmdInvDesayuno">0</strong></div>
+                </div>
+              </div>
+
+              <!-- ALMUERZO -->
+              <div class="rounded-2xl border-2 border-teal-400 bg-teal-50/40 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase text-teal-800">🍽️ Almuerzo</span>
+                  <span id="cmdTotalAlmuerzo" class="text-3xl font-black text-slate-900">0</span>
+                </div>
+                <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-teal-200/70">
+                  <div class="flex justify-between"><span>Residentes:</span><strong id="cmdResAlmuerzo">0</strong></div>
+                  <div class="flex justify-between"><span>Invitados:</span><strong id="cmdInvAlmuerzo">0</strong></div>
+                </div>
+              </div>
+
+              <!-- CENA -->
+              <div class="rounded-2xl border-2 border-indigo-300 bg-indigo-50/40 p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase text-indigo-800">🌙 Cena</span>
+                  <span id="cmdTotalCena" class="text-3xl font-black text-slate-900">0</span>
+                </div>
+                <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-indigo-200/70">
+                  <div class="flex justify-between"><span>Residentes:</span><strong id="cmdResCena">0</strong></div>
+                  <div class="flex justify-between"><span>Invitados:</span><strong id="cmdInvCena">0</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DETALLE DE INVITADOS Y NOTAS ESPECIALES DEL DÍA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="border border-slate-200 rounded-xl p-4">
+                <h4 class="text-xs font-extrabold uppercase text-slate-700 mb-2">Invitados Confirmados del Día</h4>
+                <ul id="cmdGuestsList" class="space-y-1.5 text-xs text-slate-600"></ul>
+              </div>
+              <div class="border border-slate-200 rounded-xl p-4">
+                <h4 class="text-xs font-extrabold uppercase text-slate-700 mb-2">Observaciones / Dietas Especiales</h4>
+                <ul id="cmdNotesList" class="space-y-1.5 text-xs text-slate-600"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: DETALLE POR RESIDENTE (ENCARGADO / ADMIN)                -->
+        <!-- ================================================================= -->
+        <section id="view-residents" class="space-y-6 hidden">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h3 id="residentsMatrixTitle" class="text-base font-extrabold text-slate-800">Matriz de Asistencia por Residente</h3>
+              <p class="text-xs text-slate-500">Verifica quiénes han confirmado su semana en este centro y ajusta manualmente si alguien avisó por teléfono</p>
+            </div>
+            <select id="matrixDaySelect" onchange="renderResidentsMatrix()" class="modern-select text-xs font-bold"></select>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                    <th class="py-3.5 px-4">Residente</th>
+                    <th class="py-3.5 px-4 text-center">Desayuno</th>
+                    <th class="py-3.5 px-4 text-center">Almuerzo</th>
+                    <th class="py-3.5 px-4 text-center">Cena</th>
+                    <th class="py-3.5 px-4">Observación</th>
+                  </tr>
+                </thead>
+                <tbody id="residentsMatrixBody" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4.5: GESTIÓN DE USUARIOS Y CENTROS (SOLO IGNACIO)           -->
+        <!-- ================================================================= -->
+        <section id="view-users" class="space-y-6 hidden">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <span class="text-xs font-bold text-teal-600 uppercase">Administración de Accesos</span>
+              <h3 class="text-base font-extrabold text-slate-800">Agregar Persona y Asignar Centro</h3>
+              <p class="text-xs text-slate-500">Crea nuevos usuarios y vincula cada persona al centro donde tomará sus comidas.</p>
+            </div>
+
+            <form onsubmit="handleAddUser(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <input type="text" id="newUserNameInput" required placeholder="Nombre completo (Ej: Andrés Pérez)" class="modern-input text-xs font-semibold" />
+              <select id="newUserCenterSelect" class="modern-select text-xs font-bold"></select>
+              <button type="submit" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shadow-sm transition">
+                + Agregar Usuario
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                    <th class="py-3.5 px-4">Persona</th>
+                    <th class="py-3.5 px-4">Centro Asignado</th>
+                    <th class="py-3.5 px-4">Permisos</th>
+                    <th class="py-3.5 px-4 text-right">Cambiar Centro</th>
+                  </tr>
+                </thead>
+                <tbody id="usersListTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 5: REGLAS Y HORARIO DE CORTE (ENCARGADO / ADMIN)            -->
+        <!-- ================================================================= -->
+        <section id="view-settings" class="space-y-6 hidden">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-2xl mx-auto space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-bold text-teal-600 uppercase">Parámetros Operativos</span>
+              <h3 class="text-lg font-extrabold text-slate-800">Horario Límite de Confirmación (1 Día Antes)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Define hasta qué hora pueden los residentes modificar las comidas del día siguiente antes de cerrar la comanda.</p>
+            </div>
+
+            <form onsubmit="handleSaveSettings(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Días de Anticipación</label>
+                  <select id="cfgAnticipationDays" class="modern-select w-full">
+                    <option value="1">1 día antes (Estándar)</option>
+                    <option value="2">2 días antes</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Hora Límite del Día Anterior</label>
+                  <input type="time" id="cfgCutoffTime" value="20:00" class="modern-input w-full font-bold" />
+                </div>
+              </div>
+
+              <div id="cfgSavedAlert" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                ✓ Regla de horario de corte actualizada correctamente.
+              </div>
+
+              <div class="flex justify-end pt-3 border-t border-slate-100">
+                <button type="submit" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold">
+                  Guardar Configuración
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA INTEGRADA: REGISTRAR INVITADO                               -->
+        <!-- ================================================================= -->
+        <section id="view-new-guest" class="space-y-6 hidden">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-xl mx-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+              <div>
+                <span class="text-xs font-bold text-amber-600 uppercase">Avisar con 1 Día de Anticipación</span>
+                <h3 class="text-lg font-extrabold text-slate-800">Incluir Invitado en Comanda</h3>
+              </div>
+              <button type="button" onclick="switchView('guests')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                Volver
+              </button>
+            </div>
+
+            <form onsubmit="handleAddGuest(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre del Invitado / Grupo</label>
+                  <input type="text" id="guestNameInput" required placeholder="Ej: Dr. Roberto Pérez / Familiares" class="modern-input w-full" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Cantidad</label>
+                  <input type="number" id="guestQtyInput" min="1" max="25" value="1" required class="modern-input w-full font-bold text-center" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Día de Asistencia</label>
+                <select id="guestDayInput" class="modern-select w-full font-semibold"></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Comidas a Contemplar</label>
+                <div class="grid grid-cols-3 gap-3">
+                  <label class="flex items-center space-x-2 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input type="checkbox" id="guestMealDesayuno" class="w-4 h-4 accent-amber-600" />
+                    <span class="text-xs font-bold text-slate-700">☀️ Desayuno</span>
+                  </label>
+                  <label class="flex items-center space-x-2 p-3 rounded-xl border border-teal-300 bg-teal-50/50 cursor-pointer">
+                    <input type="checkbox" id="guestMealAlmuerzo" checked class="w-4 h-4 accent-teal-600" />
+                    <span class="text-xs font-bold text-slate-700">🍽️ Almuerzo</span>
+                  </label>
+                  <label class="flex items-center space-x-2 p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+                    <input type="checkbox" id="guestMealCena" class="w-4 h-4 accent-indigo-600" />
+                    <span class="text-xs font-bold text-slate-700">🌙 Cena</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                <button type="button" onclick="switchView('guests')" class="px-4 py-2.5 border border-slate-300 text-slate-600 rounded-xl text-xs font-bold">Cancelar</button>
+                <button type="submit" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shadow">
+                  Agregar a Comanda
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- BARRA DE NAVEGACIÓN INFERIOR TIPO APP MÓVIL (SOLO MÓVIL/TABLET) -->
+      <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+        <button id="mnav-my-week" onclick="switchView('my-week')" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl bg-teal-50 text-teal-700 font-extrabold transition">
+          <i data-lucide="calendar-check" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">Mi Semana</span>
+        </button>
+        <button id="mnav-guests" onclick="switchView('guests')" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+          <i data-lucide="user-plus" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">Invitados</span>
+        </button>
+        <button id="mnav-comanda" onclick="switchView('comanda')" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+          <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">Comanda</span>
+        </button>
+        <button id="mnav-residents" onclick="switchView('residents')" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition">
+          <i data-lucide="users" class="w-5 h-5"></i>
+          <span class="text-[10px] mt-0.5">Personas</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. LÓGICA JAVASCRIPT DE MiMesa                                        -->
+  <!-- ===================================================================== -->
+  <script>
+    const CENTERS = [
+      { id: 'c1', name: 'Escampadero' },
+      { id: 'c2', name: 'Trocha' },
+      { id: 'c3', name: 'Monteávila' },
+      { id: 'c4', name: 'La Curiara' },
+      { id: 'c5', name: 'Guayacán' },
+      { id: 'c6', name: 'La Tahona' },
+      { id: 'c7', name: 'Arenales' },
+      { id: 'c8', name: 'Llano Ancho' },
+      { id: 'c9', name: 'Pozoviejo' },
+      { id: 'c10', name: 'Los Bucares' }
+    ];
+
+    const DAYS_OF_WEEK = [
+      { id: 'lun', label: 'Lunes 14 Dic', locked: true },
+      { id: 'mar', label: 'Martes 15 Dic', locked: false },
+      { id: 'mie', label: 'Miércoles 16 Dic', locked: false },
+      { id: 'jue', label: 'Jueves 17 Dic', locked: false },
+      { id: 'vie', label: 'Viernes 18 Dic', locked: false },
+      { id: 'sab', label: 'Sábado 19 Dic', locked: false },
+      { id: 'dom', label: 'Domingo 20 Dic', locked: false }
+    ];
+
+    let USERS = [
+      { id: 'u1', name: 'Ignacio', centerId: 'c1', note: 'Almuerzo en vianda los miércoles' },
+      { id: 'u2', name: 'Eduardo', centerId: 'c1', note: '' },
+      { id: 'u3', name: 'Deivis Montenegro', centerId: 'c1', note: '' },
+      { id: 'u4', name: 'Carlos', centerId: 'c2', note: 'Dieta blanda' }
+    ];
+
+    // Planificaciones semanales de residentes por centro
+    let mealPlans = {
+      'Ignacio': {
+        centerId: 'c1',
+        note: 'Almuerzo en vianda los miércoles',
+        days: {
+          lun: { d: true, a: true, c: true },
+          mar: { d: true, a: true, c: true },
+          mie: { d: true, a: true, c: false },
+          jue: { d: true, a: true, c: true },
+          vie: { d: true, a: true, c: true },
+          sab: { d: false, a: true, c: true },
+          dom: { d: true, a: true, c: false }
+        }
+      },
+      'Eduardo': {
+        centerId: 'c1',
+        note: '',
+        days: {
+          lun: { d: true, a: true, c: true },
+          mar: { d: true, a: false, c: true },
+          mie: { d: true, a: true, c: true },
+          jue: { d: true, a: true, c: true },
+          vie: { d: false, a: true, c: false },
+          sab: { d: true, a: true, c: true },
+          dom: { d: true, a: true, c: true }
+        }
+      },
+      'Deivis Montenegro': {
+        centerId: 'c1',
+        note: '',
+        days: {
+          lun: { d: true, a: true, c: true },
+          mar: { d: true, a: true, c: true },
+          mie: { d: true, a: true, c: true },
+          jue: { d: true, a: true, c: true },
+          vie: { d: true, a: true, c: true },
+          sab: { d: true, a: true, c: true },
+          dom: { d: true, a: true, c: true }
+        }
+      },
+      'Carlos': {
+        centerId: 'c2',
+        note: 'Dieta blanda',
+        days: {
+          lun: { d: true, a: true, c: false },
+          mar: { d: true, a: true, c: true },
+          mie: { d: true, a: true, c: true },
+          jue: { d: true, a: true, c: false },
+          vie: { d: true, a: false, c: true },
+          sab: { d: false, a: true, c: true },
+          dom: { d: true, a: true, c: true }
+        }
+      }
+    };
+
+    let guestsList = [
+      { id: 'g1', centerId: 'c1', dayId: 'mar', guestName: 'Dr. Roberto Sánchez', qty: 1, d: false, a: true, c: false, host: 'Ignacio' },
+      { id: 'g2', centerId: 'c1', dayId: 'jue', guestName: 'Familiares de visita', qty: 2, d: false, a: true, c: true, host: 'Deivis Montenegro' }
+    ];
+
+    let currentUser = USERS[0];
+    let cutoffTimeStr = '8:00 PM';
+
+    function loginAsPerson(personName) {
+      const selectedCenterId = document.getElementById('loginCenterSelect')?.value || 'c1';
+      const found = USERS.find(item => item.name === personName) || USERS[0];
+      currentUser = { ...found, centerId: selectedCenterId };
+
+      if (!mealPlans[currentUser.name]) {
+        mealPlans[currentUser.name] = {
+          centerId: selectedCenterId,
+          note: '',
+          days: {
+            lun: { d: true, a: true, c: true },
+            mar: { d: true, a: true, c: true },
+            mie: { d: true, a: true, c: true },
+            jue: { d: true, a: true, c: true },
+            vie: { d: true, a: true, c: true },
+            sab: { d: true, a: true, c: true },
+            dom: { d: true, a: true, c: true }
+          }
+        };
+      } else {
+        mealPlans[currentUser.name].centerId = selectedCenterId;
+      }
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+
+      setupRoleUI();
+      switchView('my-week');
+    }
+
+    function logout() {
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('appSidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobileBackdrop').classList.toggle('hidden');
+    }
+
+    function setupRoleUI() {
+      document.getElementById('sideUserName').innerText = currentUser.name;
+      const centerObj = CENTERS.find(c => c.id === currentUser.centerId);
+      const centerName = centerObj?.name || 'Escampadero';
+      document.getElementById('sideUserCenter').innerText = centerName;
+      document.getElementById('topSubtitle').innerText = `MiMesa • Centro ${centerName} (Corte: ${cutoffTimeStr})`;
+
+      const isComandaManager = currentUser.name === 'Ignacio';
+      const badge = document.getElementById('topRoleBadge');
+      badge.innerText = isComandaManager
+        ? `${currentUser.name} • Admin (${centerName})`
+        : `${currentUser.name} • ${centerName}`;
+      badge.className = isComandaManager
+        ? 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800'
+        : 'px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800';
+
+      // Solo Ignacio ve la planificación completa de la comanda, detalle por persona, usuarios y reglas
+      if (isComandaManager) {
+        document.getElementById('nav-comanda').classList.remove('hidden');
+        document.getElementById('nav-residents').classList.remove('hidden');
+        document.getElementById('nav-users').classList.remove('hidden');
+        document.getElementById('nav-settings').classList.remove('hidden');
+        document.getElementById('mnav-comanda')?.classList.remove('hidden');
+        document.getElementById('mnav-residents')?.classList.remove('hidden');
+      } else {
+        document.getElementById('nav-comanda').classList.add('hidden');
+        document.getElementById('nav-residents').classList.add('hidden');
+        document.getElementById('nav-users').classList.add('hidden');
+        document.getElementById('nav-settings').classList.add('hidden');
+        document.getElementById('mnav-comanda')?.classList.add('hidden');
+        document.getElementById('mnav-residents')?.classList.add('hidden');
+      }
+
+      // Populate selects
+      const cSel = document.getElementById('comandaCenterSelect');
+      cSel.innerHTML = CENTERS.map(c => `<option value="${c.id}" ${c.id === currentUser.centerId ? 'selected' : ''}>${c.name}</option>`).join('');
+      cSel.disabled = false;
+
+      const dayOptions = DAYS_OF_WEEK.map(d => `<option value="${d.id}" ${d.id === 'mar' ? 'selected' : ''}>${d.label}</option>`).join('');
+      document.getElementById('comandaDaySelect').innerHTML = dayOptions;
+      document.getElementById('matrixDaySelect').innerHTML = dayOptions;
+
+      updateGuestsBadge();
+    }
+
+    function updateGuestsBadge() {
+      const myGuests = guestsList.filter(g => g.host === currentUser.name && g.centerId === currentUser.centerId);
+      const total = myGuests.reduce((s, g) => s + g.qty, 0);
+      document.getElementById('badgeGuestsCount').innerText = total;
+    }
+
+    function switchView(viewId) {
+      if (currentUser.name !== 'Ignacio' && ['comanda', 'residents', 'users', 'settings'].includes(viewId)) {
+        return;
+      }
+      const views = ['my-week', 'guests', 'comanda', 'residents', 'users', 'settings', 'new-guest'];
+      views.forEach(v => document.getElementById(`view-${v}`)?.classList.add('hidden'));
+      document.getElementById(`view-${viewId}`)?.classList.remove('hidden');
+
+      const navIds = ['my-week', 'guests', 'comanda', 'residents', 'users', 'settings'];
+      navIds.forEach(n => {
+        const btn = document.getElementById(`nav-${n}`);
+        if (!btn) return;
+        const isHidden = btn.classList.contains('hidden');
+        if (n === viewId) {
+          btn.className = 'w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 text-white shadow-sm transition text-left';
+        } else {
+          btn.className = 'w-full flex items-center justify-start space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition text-left';
+        }
+        if (isHidden) btn.classList.add('hidden');
+      });
+
+      ['my-week', 'guests', 'comanda', 'residents'].forEach(mId => {
+        const mBtn = document.getElementById(`mnav-${mId}`);
+        if (!mBtn) return;
+        const isHidden = mBtn.classList.contains('hidden');
+        mBtn.className = mId === viewId
+          ? 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl bg-teal-50 text-teal-700 font-extrabold transition'
+          : 'flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold transition';
+        if (isHidden) mBtn.classList.add('hidden');
+      });
+
+      const TITLES = {
+        'my-week': 'Mi Planificación Semanal',
+        'guests': 'Registro de Invitados',
+        'comanda': 'Comanda Oficial para Cocina',
+        'residents': 'Detalle de Asistencia por Residente',
+        'users': 'Gestión de Usuarios y Centros',
+        'settings': 'Reglas y Horario de Corte',
+        'new-guest': 'Agregar Invitado a Comanda'
+      };
+      document.getElementById('topTitle').innerText = TITLES[viewId] || 'MiMesa';
+
+      if (viewId === 'my-week') renderMyWeekView();
+      if (viewId === 'guests') renderGuestsTable();
+      if (viewId === 'comanda') renderComandaView();
+      if (viewId === 'residents') renderResidentsMatrix();
+      if (viewId === 'users') renderUsersManagementView();
+
+      if (!document.getElementById('appSidebar').classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+      lucide.createIcons();
+    }
+
+    // --- VISTA 1: MI PLANIFICACIÓN SEMANAL ---
+    function getMyPlan() {
+      if (!mealPlans[currentUser.name]) {
+        mealPlans[currentUser.name] = {
+          centerId: currentUser.centerId,
+          note: '',
+          days: {
+            lun: { d: true, a: true, c: true },
+            mar: { d: true, a: true, c: true },
+            mie: { d: true, a: true, c: true },
+            jue: { d: true, a: true, c: true },
+            vie: { d: true, a: true, c: true },
+            sab: { d: true, a: true, c: true },
+            dom: { d: true, a: true, c: true }
+          }
+        };
+      }
+      return mealPlans[currentUser.name];
+    }
+
+    function renderMyWeekView() {
+      const plan = getMyPlan();
+      document.getElementById('userDietaryNoteInput').value = plan.note || '';
+      document.getElementById('cutoffHourBanner').innerText = cutoffTimeStr;
+
+      let cD = 0, cA = 0, cC = 0;
+      const container = document.getElementById('weeklyDaysContainer');
+
+      container.innerHTML = DAYS_OF_WEEK.map(day => {
+        const m = plan.days[day.id] || { d: false, a: false, c: false };
+        if (m.d) cD++;
+        if (m.a) cA++;
+        if (m.c) cC++;
+
+        const dayGuests = guestsList.filter(g => g.dayId === day.id && g.host === currentUser.name && g.centerId === currentUser.centerId);
+        const guestBadge = dayGuests.length > 0
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">+${dayGuests.reduce((s, g) => s + g.qty, 0)} Invitado(s)</span>`
+          : '';
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border ${day.locked ? 'border-slate-200 bg-slate-50/70 opacity-80' : 'border-slate-200 shadow-sm'} space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-2">
+                <h4 class="text-sm font-extrabold text-slate-800">${day.label}</h4>
+                ${guestBadge}
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${day.locked ? 'bg-slate-200 text-slate-600' : 'bg-emerald-100 text-emerald-700'}">
+                ${day.locked ? '🔒 Cerrado' : '🟢 Abierto'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <button
+                type="button"
+                ${day.locked ? 'disabled' : ''}
+                onclick="toggleMyMeal('${day.id}', 'd')"
+                class="min-h-[64px] p-3 rounded-2xl border text-center active:scale-95 transition ${m.d ? 'bg-amber-50 border-amber-400 text-amber-900 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-200 text-slate-400 font-medium'}"
+              >
+                <span class="block text-lg">☀️</span>
+                <span class="text-xs mt-1 block">Desayuno</span>
+              </button>
+
+              <button
+                type="button"
+                ${day.locked ? 'disabled' : ''}
+                onclick="toggleMyMeal('${day.id}', 'a')"
+                class="min-h-[64px] p-3 rounded-2xl border text-center active:scale-95 transition ${m.a ? 'bg-teal-50 border-teal-500 text-teal-900 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-200 text-slate-400 font-medium'}"
+              >
+                <span class="block text-lg">🍽️</span>
+                <span class="text-xs mt-1 block">Almuerzo</span>
+              </button>
+
+              <button
+                type="button"
+                ${day.locked ? 'disabled' : ''}
+                onclick="toggleMyMeal('${day.id}', 'c')"
+                class="min-h-[64px] p-3 rounded-2xl border text-center active:scale-95 transition ${m.c ? 'bg-indigo-50 border-indigo-400 text-indigo-900 font-extrabold shadow-xs' : 'bg-slate-50 border-slate-200 text-slate-400 font-medium'}"
+              >
+                <span class="block text-lg">🌙</span>
+                <span class="text-xs mt-1 block">Cena</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('myCountDesayuno').innerText = cD;
+      document.getElementById('myCountAlmuerzo').innerText = cA;
+      document.getElementById('myCountCena').innerText = cC;
+      const myInvTotal = guestsList.filter(g => g.host === currentUser.name && g.centerId === currentUser.centerId).reduce((s, g) => s + g.qty, 0);
+      document.getElementById('myCountInvitados').innerText = myInvTotal;
+    }
+
+    function toggleMyMeal(dayId, mealKey) {
+      const dayObj = DAYS_OF_WEEK.find(d => d.id === dayId);
+      if (dayObj?.locked) return;
+      const plan = getMyPlan();
+      plan.days[dayId][mealKey] = !plan.days[dayId][mealKey];
+      renderMyWeekView();
+    }
+
+    function markFullWeek(val) {
+      const plan = getMyPlan();
+      DAYS_OF_WEEK.forEach(d => {
+        if (!d.locked) {
+          plan.days[d.id] = { d: val, a: val, c: val };
+        }
+      });
+      renderMyWeekView();
+    }
+
+    function saveWeeklyUserPlan() {
+      const plan = getMyPlan();
+      plan.note = document.getElementById('userDietaryNoteInput').value.trim();
+      const toast = document.getElementById('planSavedToast');
+      toast.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // --- VISTA 2: INVITADOS ---
+    function openGuestFormModal() {
+      const openDays = DAYS_OF_WEEK.filter(d => !d.locked);
+      document.getElementById('guestDayInput').innerHTML = openDays.map(d => `<option value="${d.id}">${d.label}</option>`).join('');
+      switchView('new-guest');
+    }
+
+    function handleAddGuest(e) {
+      e.preventDefault();
+      const d = document.getElementById('guestMealDesayuno').checked;
+      const a = document.getElementById('guestMealAlmuerzo').checked;
+      const c = document.getElementById('guestMealCena').checked;
+      if (!d && !a && !c) return;
+
+      guestsList.unshift({
+        id: 'g' + Date.now(),
+        centerId: currentUser.centerId,
+        dayId: document.getElementById('guestDayInput').value,
+        guestName: document.getElementById('guestNameInput').value.trim(),
+        qty: parseInt(document.getElementById('guestQtyInput').value, 10) || 1,
+        d, a, c,
+        host: currentUser.name
+      });
+
+      document.getElementById('guestNameInput').value = '';
+      updateGuestsBadge();
+      switchView('guests');
+    }
+
+    function deleteGuest(id) {
+      guestsList = guestsList.filter(g => g.id !== id);
+      updateGuestsBadge();
+      renderGuestsTable();
+    }
+
+    function renderGuestsTable() {
+      const list = guestsList.filter(g => g.host === currentUser.name && g.centerId === currentUser.centerId);
+      document.getElementById('guestsTableBody').innerHTML = list.map(g => {
+        const dayObj = DAYS_OF_WEEK.find(d => d.id === g.dayId);
+        const meals = [
+          g.d ? '☀️ Desayuno' : '',
+          g.a ? '🍽️ Almuerzo' : '',
+          g.c ? '🌙 Cena' : ''
+        ].filter(Boolean).join(' • ');
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-slate-800">${dayObj?.label || g.dayId}</td>
+            <td class="py-3 px-4 font-semibold text-slate-700">${g.guestName}</td>
+            <td class="py-3 px-4 font-extrabold text-teal-700">+${g.qty}</td>
+            <td class="py-3 px-4 text-slate-600">${meals}</td>
+            <td class="py-3 px-4 text-slate-500">${g.host}</td>
+            <td class="py-3 px-4 text-right">
+              <button onclick="deleteGuest('${g.id}')" class="text-rose-600 hover:underline font-bold text-xs">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="6" class="py-8 text-center text-slate-400">No hay invitados registrados en este centro todavía.</td></tr>';
+    }
+
+    // --- VISTA 3: COMANDA PARA COCINA ---
+    function renderComandaView() {
+      const centerId = document.getElementById('comandaCenterSelect').value || currentUser.centerId;
+      const dayId = document.getElementById('comandaDaySelect').value || 'mar';
+      const centerObj = CENTERS.find(c => c.id === centerId);
+      const dayObj = DAYS_OF_WEEK.find(d => d.id === dayId);
+
+      document.getElementById('comandaDocSubtitle').innerText = `Centro ${centerObj?.name || 'Escampadero'} • ${dayObj?.label || ''}`;
+      document.getElementById('comandaManagerName').innerText = currentUser.name;
+
+      // Actualizar estado de cierre del día
+      const lockBtn = document.getElementById('btnToggleDayLock');
+      const statusPill = document.getElementById('comandaStatusPill');
+      if (dayObj?.locked) {
+        lockBtn.innerHTML = `<i data-lucide="unlock" class="w-4 h-4"></i><span>Reabrir Recepción</span>`;
+        statusPill.innerText = '🔒 Cerrada y Lista para Cocina';
+        statusPill.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800';
+      } else {
+        lockBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i><span>Cerrar Recepción y Consolidar</span>`;
+        statusPill.innerText = '⏳ Recepción Abierta (Preliminar)';
+        statusPill.className = 'inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800';
+      }
+
+      // Calcular totales filtrados estrictamente por centro
+      let resD = 0, resA = 0, resC = 0;
+      const notes = [];
+
+      Object.entries(mealPlans).forEach(([personName, p]) => {
+        if (p.centerId !== centerId) return;
+        const m = p.days[dayId] || { d: false, a: false, c: false };
+        if (m.d) resD++;
+        if (m.a) resA++;
+        if (m.c) resC++;
+        if (p.note) notes.push(`<strong>${personName}:</strong> ${p.note}`);
+      });
+
+      const dayGuests = guestsList.filter(g => g.dayId === dayId && g.centerId === centerId);
+      let invD = 0, invA = 0, invC = 0;
+      dayGuests.forEach(g => {
+        if (g.d) invD += g.qty;
+        if (g.a) invA += g.qty;
+        if (g.c) invC += g.qty;
+      });
+
+      document.getElementById('cmdResDesayuno').innerText = resD;
+      document.getElementById('cmdInvDesayuno').innerText = invD;
+      document.getElementById('cmdTotalDesayuno').innerText = resD + invD;
+
+      document.getElementById('cmdResAlmuerzo').innerText = resA;
+      document.getElementById('cmdInvAlmuerzo').innerText = invA;
+      document.getElementById('cmdTotalAlmuerzo').innerText = resA + invA;
+
+      document.getElementById('cmdResCena').innerText = resC;
+      document.getElementById('cmdInvCena').innerText = invC;
+      document.getElementById('cmdTotalCena').innerText = resC + invC;
+
+      document.getElementById('cmdGuestsList').innerHTML = dayGuests.map(g => `
+        <li class="flex justify-between items-center bg-slate-50 px-3 py-1.5 rounded-lg">
+          <span><strong>+${g.qty}</strong> ${g.guestName} (Anfitrión: ${g.host})</span>
+          <span class="text-[11px] font-bold text-teal-700">${[g.d ? 'Des' : '', g.a ? 'Alm' : '', g.c ? 'Cen' : ''].filter(Boolean).join('/')}</span>
+        </li>
+      `).join('') || '<li class="text-slate-400">Sin invitados para este día.</li>';
+
+      document.getElementById('cmdNotesList').innerHTML = notes.map(n => `
+        <li class="bg-amber-50/70 px-3 py-1.5 rounded-lg text-slate-700">${n}</li>
+      `).join('') || '<li class="text-slate-400">Sin observaciones dietéticas registradas.</li>';
+
+      lucide.createIcons();
+    }
+
+    function toggleDayLock() {
+      const dayId = document.getElementById('comandaDaySelect').value;
+      const dayObj = DAYS_OF_WEEK.find(d => d.id === dayId);
+      if (dayObj) {
+        dayObj.locked = !dayObj.locked;
+        renderComandaView();
+      }
+    }
+
+    function printComandaSheet() {
+      const area = document.getElementById('printableComandaArea');
+      if (!area) return;
+      const win = window.open('', '_blank', 'width=850,height=650');
+      if (!win) {
+        window.print();
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8">
+          <title>Comanda Cocina</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+        </head>
+        <body class="p-8 bg-white text-slate-900">
+          ${area.innerHTML}
+          <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 400); };<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    // --- VISTA 4: DETALLE POR RESIDENTE ---
+    function renderResidentsMatrix() {
+      const dayId = document.getElementById('matrixDaySelect').value || 'mar';
+      const centerObj = CENTERS.find(c => c.id === currentUser.centerId);
+      const titleEl = document.getElementById('residentsMatrixTitle');
+      if (titleEl) titleEl.innerText = `Matriz de Asistencia • Centro ${centerObj?.name || ''}`;
+
+      const filteredEntries = Object.entries(mealPlans).filter(([, p]) => p.centerId === currentUser.centerId);
+
+      document.getElementById('residentsMatrixBody').innerHTML = filteredEntries.map(([name, p]) => {
+        const m = p.days[dayId] || { d: false, a: false, c: false };
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-slate-800">${name}</td>
+            <td class="py-3 px-4 text-center">
+              <input type="checkbox" ${m.d ? 'checked' : ''} onchange="toggleResidentMeal('${name}', '${dayId}', 'd')" class="w-4 h-4 accent-amber-600 cursor-pointer" />
+            </td>
+            <td class="py-3 px-4 text-center">
+              <input type="checkbox" ${m.a ? 'checked' : ''} onchange="toggleResidentMeal('${name}', '${dayId}', 'a')" class="w-4 h-4 accent-teal-600 cursor-pointer" />
+            </td>
+            <td class="py-3 px-4 text-center">
+              <input type="checkbox" ${m.c ? 'checked' : ''} onchange="toggleResidentMeal('${name}', '${dayId}', 'c')" class="w-4 h-4 accent-indigo-600 cursor-pointer" />
+            </td>
+            <td class="py-3 px-4 text-slate-500">${p.note || '—'}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="5" class="py-6 text-center text-slate-400">No hay residentes asignados a este centro todavía.</td></tr>';
+    }
+
+    function toggleResidentMeal(personName, dayId, key) {
+      mealPlans[personName].days[dayId][key] = !mealPlans[personName].days[dayId][key];
+    }
+
+    // --- VISTA 4.5: GESTIÓN DE USUARIOS Y CENTROS (IGNACIO) ---
+    function renderUsersManagementView() {
+      const centerSelect = document.getElementById('newUserCenterSelect');
+      if (centerSelect) {
+        centerSelect.innerHTML = CENTERS.map(c => `<option value="${c.id}" ${c.id === currentUser.centerId ? 'selected' : ''}>${c.name}</option>`).join('');
+      }
+
+      const tbody = document.getElementById('usersListTableBody');
+      if (!tbody) return;
+
+      tbody.innerHTML = USERS.map(u => {
+        const isAdmin = u.name === 'Ignacio';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3.5 px-4 font-bold text-slate-800">${u.name}</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                ${CENTERS.find(c => c.id === u.centerId)?.name || 'Escampadero'}
+              </span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isAdmin ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
+                ${isAdmin ? 'Administrador / Comanda' : 'Planificación Personal'}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <select onchange="reassignUserCenter('${u.id}', this.value)" class="modern-select text-xs py-1.5 px-2.5 font-semibold">
+                ${CENTERS.map(c => `<option value="${c.id}" ${c.id === u.centerId ? 'selected' : ''}>${c.name}</option>`).join('')}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function handleAddUser(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('newUserNameInput');
+      const centerSelect = document.getElementById('newUserCenterSelect');
+      const name = nameInput.value.trim();
+      const centerId = centerSelect.value;
+      if (!name) return;
+
+      USERS.push({
+        id: 'u' + Date.now(),
+        name,
+        centerId,
+        note: ''
+      });
+
+      mealPlans[name] = {
+        centerId,
+        note: '',
+        days: {
+          lun: { d: true, a: true, c: true },
+          mar: { d: true, a: true, c: true },
+          mie: { d: true, a: true, c: true },
+          jue: { d: true, a: true, c: true },
+          vie: { d: true, a: true, c: true },
+          sab: { d: true, a: true, c: true },
+          dom: { d: true, a: true, c: true }
+        }
+      };
+
+      nameInput.value = '';
+      renderUsersManagementView();
+    }
+
+    function reassignUserCenter(userId, newCenterId) {
+      const userObj = USERS.find(u => u.id === userId);
+      if (!userObj) return;
+      userObj.centerId = newCenterId;
+      if (mealPlans[userObj.name]) {
+        mealPlans[userObj.name].centerId = newCenterId;
+      }
+      if (currentUser.id === userId) {
+        currentUser.centerId = newCenterId;
+        setupRoleUI();
+      }
+      renderUsersManagementView();
+    }
+
+    function toggleResidentMeal(personName, dayId, key) {
+      mealPlans[personName].days[dayId][key] = !mealPlans[personName].days[dayId][key];
+    }
+
+    // --- VISTA 5: CONFIGURACIÓN ---
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const rawTime = document.getElementById('cfgCutoffTime').value;
+      if (rawTime) {
+        const [hh, mm] = rawTime.split(':');
+        const hNum = parseInt(hh, 10);
+        const suffix = hNum >= 12 ? 'PM' : 'AM';
+        const h12 = hNum % 12 || 12;
+        cutoffTimeStr = `${h12}:${mm} ${suffix}`;
+      }
+      document.getElementById('topSubtitle').innerText = `Confirmar al menos 1 día antes (Corte: ${cutoffTimeStr})`;
+      const alertBox = document.getElementById('cfgSavedAlert');
+      alertBox.classList.remove('hidden');
+      setTimeout(() => alertBox.classList.add('hidden'), 3000);
+    }
+
+    window.onload = function() {
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
